@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Udemy Knowledge Builder — 講座を「自分の知識」に変える</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --panel-2:#fbfbfd; --line:#e4e7ec;
+    --txt:#1c2230; --txt-soft:#5b6577; --muted:#8a93a6;
+    --brand:#5b46f0; --brand-soft:#ece9ff; --brand-2:#7a68ff;
+    --ok:#1a9d62; --ok-soft:#e3f5ec; --warn:#c47d12; --warn-soft:#fdf3e0;
+    --bad:#d23b4e; --bad-soft:#fce8eb; --info:#1d74c4;
+    --radius:14px; --shadow:0 1px 2px rgba(20,25,40,.06),0 6px 24px rgba(20,25,40,.06);
+  }
+  [data-theme="dark"]{
+    --bg:#0f1117; --panel:#181b24; --panel-2:#1f232e; --line:#2a2f3c;
+    --txt:#e8eaf0; --txt-soft:#aab2c4; --muted:#727b8e;
+    --brand:#8c7bff; --brand-soft:#241f48; --brand-2:#a394ff;
+    --ok:#39c281; --ok-soft:#16271f; --warn:#e0a030; --warn-soft:#2a2316;
+    --bad:#f06a7a; --bad-soft:#2c1820; --info:#5aa9ee;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+    background:var(--bg); color:var(--txt); line-height:1.65; font-size:15px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px 120px}
+  /* Header */
+  header.app{
+    position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  .head-in{max-width:1040px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:16px}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    display:grid;place-items:center;color:#fff;font-size:16px;box-shadow:0 4px 12px rgba(91,70,240,.35)}
+  .logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:0}
+  nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  nav.tabs button{
+    border:none;background:transparent;color:var(--txt-soft);font-weight:600;font-size:13.5px;
+    padding:8px 13px;border-radius:10px;cursor:pointer;font-family:inherit;position:relative;white-space:nowrap;
+  }
+  nav.tabs button:hover{background:var(--panel)}
+  nav.tabs button.active{background:var(--brand);color:#fff}
+  nav.tabs button .badge{
+    display:inline-block;min-width:18px;height:18px;line-height:18px;padding:0 5px;margin-left:6px;
+    background:var(--bad);color:#fff;border-radius:9px;font-size:11px;font-weight:800;vertical-align:1px;
+  }
+  nav.tabs button.active .badge{background:rgba(255,255,255,.9);color:var(--brand)}
+  @media(max-width:600px){
+    nav.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    nav.tabs::-webkit-scrollbar{display:none}
+  }
+  .theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--txt-soft);width:34px;height:34px;
+    border-radius:9px;cursor:pointer;font-size:15px}
+  /* View */
+  .view{display:none;animation:fade .22s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h1.page{font-size:21px;margin:24px 0 4px}
+  .lead{color:var(--txt-soft);margin:0 0 20px;font-size:14px}
+  /* Card / panel */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .panel + .panel{margin-top:16px}
+  .panel h2{font-size:15.5px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .panel h2 .pill{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:20px}
+  .grid{display:grid;gap:16px}
+  .grid.cols2{grid-template-columns:1fr 1fr}
+  .grid.cols3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.grid.cols2,.grid.cols3,.grid.cols4{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid.cols2,.grid.cols3,.grid.cols4{grid-template-columns:1fr}}
+  /* Stat */
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .stat .n{font-size:28px;font-weight:800;line-height:1.1}
+  .stat .l{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .stat.hl{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:none}
+  .stat.hl .l{color:rgba(255,255,255,.85)}
+  /* Forms */
+  label.f{display:block;font-weight:700;font-size:13px;margin:14px 0 5px}
+  label.f .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);
+    color:var(--txt);font-family:inherit;font-size:14.5px;outline:none;transition:border .15s,box-shadow .15s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  textarea{resize:vertical;line-height:1.6}
+  textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row > *{flex:1;min-width:140px}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:7px;justify-content:center;border:1px solid var(--line);
+    background:var(--panel);color:var(--txt);font-family:inherit;font-weight:700;font-size:14px;
+    padding:10px 16px;border-radius:10px;cursor:pointer;transition:transform .06s,background .15s,border .15s}
+  .btn:hover{background:var(--panel-2)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-2)}
+  .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+  .btn.block{width:100%}
+  .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+  .btn.danger:hover{background:var(--bad-soft)}
+  .btnbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  /* Misc */
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line);color:var(--txt-soft)}
+  .tag.brand{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+  .tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+  .tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+  .tag.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+  .stars{color:var(--warn);letter-spacing:1px;font-size:13px}
+  .stars .off{color:var(--line)}
+  .empty{text-align:center;padding:48px 20px;color:var(--muted)}
+  .empty .big{font-size:40px;margin-bottom:10px}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .note{font-size:12.5px;color:var(--txt-soft);background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--brand);
+    border-radius:8px;padding:10px 12px}
+  .note.warn{border-left-color:var(--warn)}
+  code.k{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;
+    font-family:ui-monospace,Menlo,monospace}
+  /* Lecture list */
+  .lec{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);margin-bottom:12px}
+  .lec .top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .lec .crumb{font-size:12px;color:var(--muted)}
+  .lec .ttl{font-weight:800;font-size:15.5px;margin:2px 0 6px}
+  .lec .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .lec .actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .lec-body{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;display:none}
+  .lec-body.open{display:block}
+  .sumbox{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+  .sumbox .lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--brand);margin-bottom:3px}
+  .kterm{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .kterm b{min-width:140px}
+  .task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .task input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--brand)}
+  .task.done span{text-decoration:line-through;color:var(--muted)}
+  .cardmini{font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--panel-2)}
+  .cardmini .q{font-weight:700}
+  .cardmini .a{color:var(--txt-soft);margin-top:2px}
+  .cardmini .due{float:right;font-size:11px}
+  /* Review */
+  .flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:34px 22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  .flash .type{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--brand);margin-bottom:14px}
+  .flash .front{font-size:21px;font-weight:700;line-height:1.55}
+  .flash .answer{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:18px;color:var(--txt);line-height:1.6}
+  .flash .crumb2{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .blank{display:inline-block;min-width:64px;border-bottom:2px solid var(--brand);color:transparent;margin:0 3px;font-weight:800}
+  .cloze-answer{color:var(--brand);font-weight:800;border-bottom:2px solid var(--brand)}
+  .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  @media(max-width:520px){.grade{grid-template-columns:1fr 1fr}}
+  .grade button{padding:12px 6px;border-radius:11px;border:1px solid var(--line);background:var(--panel);cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:14px;color:var(--txt)}
+  .grade button small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+  .grade button.g-again:hover{background:var(--bad-soft);border-color:var(--bad)}
+  .grade button.g-hard:hover{background:var(--warn-soft);border-color:var(--warn)}
+  .grade button.g-good:hover{background:var(--ok-soft);border-color:var(--ok)}
+  .grade button.g-easy:hover{background:var(--brand-soft);border-color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0;transition:width .3s}
+  .review-scope{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  /* Bulk import */
+  .bulk-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--panel-2)}
+  .bulk-card .hd{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .bulk-card .hd .idx{font-weight:800;color:var(--brand);font-size:13px;white-space:nowrap}
+  .bulk-card .hd .rm{margin-left:auto}
+  .bulk-grid{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:8px}
+  @media(max-width:640px){.bulk-grid{grid-template-columns:1fr}}
+  .bulk-grid2{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .bulk-grid2 select{width:auto;min-width:110px}
+  .bulk-card input,.bulk-card select,.bulk-card textarea{font-size:13.5px}
+  table.preview{width:100%;min-width:560px;border-collapse:collapse;font-size:13px}
+  table.preview th,table.preview td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+  table.preview th{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+  table.preview td.num{text-align:center;color:var(--txt-soft);white-space:nowrap}
+  .st{display:inline-block;font-size:11px;font-weight:700;padding:1px 9px;border-radius:20px;white-space:nowrap}
+  .st.new{background:var(--ok-soft);color:var(--ok)}
+  .st.skip{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+  .st.ow{background:var(--warn-soft);color:var(--warn)}
+  .st.add{background:var(--brand-soft);color:var(--brand)}
+  .st.bad{background:var(--bad-soft);color:var(--bad)}
+  /* Toast */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--txt);color:var(--bg);
+    padding:11px 18px;border-radius:11px;font-weight:700;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(10,12,20,.55);z-index:150;display:none;align-items:center;justify-content:center;padding:18px}
+  .modal-bg.show{display:flex}
+  .modal{background:var(--panel);border-radius:16px;max-width:540px;width:100%;padding:22px;box-shadow:var(--shadow)}
+  .modal h3{margin:0 0 8px}
+  /* footer note */
+  .legal{margin-top:30px;font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+  .copied{color:var(--ok)!important}
+</style>
+</head>
+<body data-theme="light">
+
+<header class="app">
+  <div class="head-in">
+    <div class="logo">
+      <div class="mark">📚</div>
+      <div>Udemy Knowledge Builder<small>講座を保存ではなく「自分の知識」に変換する</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="dash" class="active">ダッシュボード</button>
+      <button data-tab="add">講義を追加</button>
+      <button data-tab="bulk">一括取込</button>
+      <button data-tab="lib">ライブラリ</button>
+      <button data-tab="review">復習<span class="badge" id="dueBadge" style="display:none">0</span></button>
+      <button data-tab="backup">設定・保存</button>
+    </nav>
+    <button class="theme-btn" id="themeBtn" title="ダーク/ライト切替">🌙</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section class="view active" id="view-dash">
+    <h1 class="page">ダッシュボード</h1>
+    <p class="lead">今日やることは「思い出す → 1つだけ手を動かす」。見た講座を、使える知識に変えていきましょう。</p>
+
+    <div class="grid cols4" id="stats"></div>
+
+    <div class="panel" id="todayPanel" style="margin-top:16px"></div>
+
+    <div class="grid cols2" style="margin-top:16px">
+      <div class="panel">
+        <h2>📌 最近追加した講義</h2>
+        <div id="recentLec"></div>
+      </div>
+      <div class="panel">
+        <h2>🛠 未着手の実践課題 <span class="pill">手を動かす</span></h2>
+        <div id="pendingTasks"></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <b>使い方の流れ：</b> ①Udemyを見る → ②字幕(Transcript)をコピー → ③「講義を追加」で登録 →
+      ④<b>AI変換プロンプトを生成</b>してClaude/ChatGPTに貼る → ⑤返ってきたJSONを取り込む →
+      ⑥その日のうちに「復習」で問題を解き、実践課題を1つだけやる。
+    </div>
+  </section>
+
+  <!-- ===================== ADD / EDIT ===================== -->
+  <section class="view" id="view-add">
+    <h1 class="page" id="addTitle">講義を追加</h1>
+    <p class="lead">1講座まとめてではなく、<b>1レクチャーごと</b>に登録するのがコツ。粒度が細かいほど復習が効きます。</p>
+
+    <div class="panel">
+      <h2>① 講義情報を登録</h2>
+      <div class="row">
+        <div>
+          <label class="f">コース名 <span class="hint">既存を選ぶ or 新規入力</span></label>
+          <input type="text" id="f-course" list="courseList" placeholder="例）Python自動化入門">
+          <datalist id="courseList"></datalist>
+        </div>
+        <div>
+          <label class="f">セクション名</label>
+          <input type="text" id="f-section" placeholder="例）Webスクレイピング">
+        </div>
+      </div>
+      <label class="f">レクチャー名</label>
+      <input type="text" id="f-title" placeholder="例）BeautifulSoupの基本">
+      <div class="row">
+        <div>
+          <label class="f">重要度 <span class="hint">1〜5</span></label>
+          <select id="f-importance">
+            <option value="5">★★★★★ 必須</option>
+            <option value="4">★★★★☆ 高</option>
+            <option value="3" selected>★★★☆☆ 中</option>
+            <option value="2">★★☆☆☆ 低</option>
+            <option value="1">★☆☆☆☆ 参考</option>
+          </select>
+        </div>
+        <div>
+          <label class="f">現在の理解度 <span class="hint">1〜5</span></label>
+          <select id="f-understanding">
+            <option value="1">1 ぼんやり</option>
+            <option value="2" selected>2 なんとなく</option>
+            <option value="3">3 だいたい</option>
+            <option value="4">4 説明できる</option>
+            <option value="5">5 人に教えられる</option>
+          </select>
+        </div>
+      </div>
+      <label class="f">トランスクリプト / 自分用メモ <span class="hint">Udemyの字幕や自分のメモを貼り付け</span></label>
+      <textarea id="f-transcript" rows="7" placeholder="講義の字幕テキストや、自分が理解した内容を貼り付け / 書き込み"></textarea>
+      <div class="btnbar">
+        <button class="btn primary" id="saveLec">💾 この講義を保存</button>
+        <button class="btn ghost" id="clearForm">クリア</button>
+        <span class="tag" id="editingTag" style="display:none">編集中</span>
+      </div>
+    </div>
+
+    <div class="panel" id="aiPanel" style="display:none">
+      <h2>② AI変換プロンプトを生成 <span class="pill">コピペでOK</span></h2>
+      <p class="lead" style="margin-bottom:12px">下のプロンプトをコピーして Claude / ChatGPT に貼り、出てきた<b>JSON</b>を③に貼り戻すだけ。要約・Q&A・穴埋め・実践課題が一括生成されます。</p>
+      <div class="btnbar" style="margin-top:0">
+        <button class="btn primary" id="copyPrompt">📋 プロンプトをコピー</button>
+        <button class="btn ghost" id="togglePrompt">プロンプト全文を表示</button>
+      </div>
+      <textarea id="promptOut" class="mono" rows="12" style="margin-top:12px;display:none" readonly></textarea>
+
+      <div class="divider"></div>
+      <h2 style="margin-top:4px">③ AIの返答(JSON)を取り込む</h2>
+      <p class="lead" style="margin-bottom:8px">AIが返したテキストを丸ごと貼り付けてOK（<code class="k">```json</code> や前後の文章が混ざっていても自動で抽出します）。</p>
+      <textarea id="importBox" class="mono" rows="8" placeholder='{ "summary": { ... }, "qa": [...], "cloze": [...], "practiceTasks": [...] }'></textarea>
+      <div class="btnbar">
+        <button class="btn ok" id="importAI">⬇️ 取り込んでカードを作成</button>
+        <span class="tag" id="importInfo" style="display:none"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BULK IMPORT ===================== -->
+  <section class="view" id="view-bulk">
+    <h1 class="page">一括取込</h1>
+    <p class="lead">複数の講義をまとめて登録します。<b>①講義を並べて一括プロンプト生成 → ②AIに貼る → ③返ったJSONを取り込み前にプレビュー確認 → ④一括登録</b>。既存データは消えません。</p>
+
+    <div class="panel">
+      <h2>① 講義を並べる <span class="pill">プロンプト生成用</span></h2>
+      <p class="lead" style="margin-bottom:12px">1講義につき1カード。コース／セクションは前のカードから引き継がれます（同じコースを連続入力しやすく）。レクチャー名だけ必須、字幕は任意です。</p>
+      <div id="bulkCards"></div>
+      <div class="btnbar" style="margin-top:0">
+        <button class="btn" id="addBulkCard">＋ 講義を追加</button>
+        <button class="btn primary" id="genBulkPrompt">📋 一括プロンプトを生成</button>
+      </div>
+      <div id="bulkPromptWrap" style="display:none;margin-top:14px">
+        <div class="btnbar" style="margin-top:0">
+          <button class="btn primary sm" id="copyBulkPrompt">📋 コピー</button>
+          <button class="btn ghost sm" id="toggleBulkPrompt">全文を表示</button>
+          <span class="tag brand" id="bulkPromptInfo"></span>
+        </div>
+        <textarea id="bulkPromptOut" class="mono" rows="12" style="margin-top:10px;display:none" readonly></textarea>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>② AIの返答(JSON)を取り込む</h2>
+      <p class="lead" style="margin-bottom:10px">複数講義分のJSON（<code class="k">{"lectures":[...]}</code> または配列）を貼り付け。<code class="k">```json</code> や前後の文章が混ざっていても自動抽出します。</p>
+      <div class="row" style="margin-bottom:8px">
+        <div style="flex:0 0 auto;min-width:240px">
+          <label class="f" style="margin-top:0">重複時の扱い <span class="hint">同コース＋同名講義</span></label>
+          <select id="bulkDupPolicy">
+            <option value="skip" selected>スキップ（既存を保護）</option>
+            <option value="overwrite">上書き更新（作り直し）</option>
+            <option value="add">別に新規追加（重複OK）</option>
+          </select>
+        </div>
+      </div>
+      <textarea id="bulkImportBox" class="mono" rows="8" placeholder='{ "lectures": [ { "course":"", "section":"", "title":"", "qa":[...], "cloze":[...], "practiceTasks":[...] }, ... ] }'></textarea>
+      <div class="btnbar">
+        <button class="btn" id="bulkPreviewBtn">🔍 プレビュー（取り込み内容を確認）</button>
+      </div>
+      <div id="bulkPreview" style="margin-top:10px"></div>
+      <div id="bulkCommitWrap" class="btnbar" style="display:none">
+        <button class="btn ok" id="bulkCommitBtn">⬇️ この内容で一括取り込み</button>
+      </div>
+      <div id="bulkResult" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ===================== LIBRARY ===================== -->
+  <section class="view" id="view-lib">
+    <h1 class="page">ライブラリ</h1>
+    <p class="lead">登録した講義の一覧。理解度・コース・キーワードで絞り込み。クリックで要約／問題／実践課題を確認できます。</p>
+    <div class="panel" style="padding:14px">
+      <div class="row">
+        <div><label class="f" style="margin-top:0">コース</label>
+          <select id="filterCourse"><option value="">すべて</option></select></div>
+        <div><label class="f" style="margin-top:0">理解度</label>
+          <select id="filterUnd">
+            <option value="">すべて</option>
+            <option value="low">低い順に注目 (1-2)</option>
+            <option value="mid">中 (3)</option>
+            <option value="high">高 (4-5)</option>
+          </select></div>
+        <div><label class="f" style="margin-top:0">キーワード検索</label>
+          <input type="text" id="filterText" placeholder="講義名・内容で検索"></div>
+      </div>
+    </div>
+    <div id="libList" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ===================== REVIEW ===================== -->
+  <section class="view" id="view-review">
+    <h1 class="page">復習</h1>
+    <p class="lead">ポイントは<b>「先に思い出す」</b>こと。本文を読まずにまず答える → 出なければ表示する。これが定着の近道です。</p>
+
+    <div class="panel" id="reviewSetup">
+      <h2>復習を始める</h2>
+      <div class="review-scope">
+        <div style="flex:1;min-width:200px">
+          <label class="f" style="margin-top:0">範囲</label>
+          <select id="reviewScope"><option value="due">今日の復習（期限が来たカード）</option></select>
+        </div>
+        <div style="flex:0 0 auto;align-self:flex-end">
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;margin-bottom:11px">
+            <input type="checkbox" id="cramMode" style="width:18px;height:18px;accent-color:var(--brand)"> 全カード復習（期限を無視）
+          </label>
+        </div>
+      </div>
+      <button class="btn primary block" id="startReview">▶ 復習スタート</button>
+      <div id="reviewSummary" style="margin-top:14px"></div>
+    </div>
+
+    <div class="panel" id="reviewRunner" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--txt-soft)">
+        <span id="rrCount"></span>
+        <button class="btn sm ghost" id="quitReview">中断</button>
+      </div>
+      <div class="progress"><i id="rrBar"></i></div>
+      <div class="flash" id="flash"></div>
+      <div id="flashControls"></div>
+    </div>
+  </section>
+
+  <!-- ===================== BACKUP / SETTINGS ===================== -->
+  <section class="view" id="view-backup">
+    <h1 class="page">設定・保存</h1>
+    <p class="lead">データはこのブラウザ内（localStorage）に保存されます。下の「保存先フォルダ」を設定すると、選んだフォルダ内のJSONにも変更のたび自動保存されます。</p>
+
+    <div class="panel" id="fsPanel">
+      <h2>📁 保存先フォルダ <span class="pill" id="fsPill">未設定</span></h2>
+      <p class="lead" id="fsLead" style="margin-bottom:10px"></p>
+      <div class="btnbar" id="fsButtons" style="margin-top:0"></div>
+      <div class="note" id="fsNote" style="margin-top:12px;display:none"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🧩 プロンプトに差し込む「あなたの用途」</h2>
+      <p class="lead" style="margin-bottom:8px">ここに書いた用途が、AI変換プロンプトの「私の主な用途」に自動で入ります。自分用要約・自分用Q&Aの精度が上がります。</p>
+      <textarea id="profileUse" rows="5"></textarea>
+      <div class="btnbar"><button class="btn primary sm" id="saveProfile">保存</button></div>
+    </div>
+
+    <div class="panel">
+      <h2>💾 バックアップ・復元</h2>
+      <div class="btnbar" style="margin-top:0">
+        <button class="btn primary" id="exportBtn">⬇️ JSONをエクスポート（ダウンロード）</button>
+        <button class="btn" id="importFileBtn">⬆️ JSONをインポート（ファイル）</button>
+        <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      </div>
+      <label class="f">またはJSONを直接貼り付けて復元</label>
+      <textarea id="restoreBox" class="mono" rows="5" placeholder="バックアップJSONを貼り付け"></textarea>
+      <div class="btnbar">
+        <button class="btn" id="restorePaste">貼り付けから復元</button>
+        <button class="btn danger" id="wipeBtn">⚠️ 全データを削除</button>
+      </div>
+      <div class="note" style="margin-top:14px" id="storageInfo"></div>
+    </div>
+
+    <div class="legal">
+      ※ 本ツールは購入した講座の<b>個人学習メモ・復習用</b>です。講座の全文を外部へ公開・共有・販売・再配布する用途には使わないでください。<br>
+      講座内容の著作権は講師・Udemyに帰属します。引用・転載のルールを守って、あくまで「自分の学習」に使いましょう。
+    </div>
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMsg" tabindex="-1">
+    <h3 id="modalTitle"></h3>
+    <p id="modalMsg" style="color:var(--txt-soft);font-size:14px"></p>
+    <div class="btnbar" style="justify-content:flex-end">
+      <button class="btn ghost" id="modalCancel">キャンセル</button>
+      <button class="btn danger" id="modalOk">削除する</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================
+   Udemy Knowledge Builder — single-file local study app
+   保存先: localStorage('ukb-data-v1')
+   ========================================================= */
+
+const LS_KEY = "ukb-data-v1";
+const THEME_KEY = "ukb-theme";
+const MAX_INTERVAL = 365; // 復習間隔の上限（日）— easy連打での間隔暴走を防ぐ
+const FS_SUPPORTED = !!(window.showDirectoryPicker); // フォルダ自動保存に対応しているか
+const DATA_FILENAME = "udemy-knowledge-data.json";   // フォルダ保存時のファイル名
+
+const DEFAULT_PROFILE =
+`- Claude Codeでの個人用アプリ開発
+- 業務効率化 / 自動化
+- Excel・CSVの整理と集計
+- 投資リサーチ（株式）
+- 不動産情報の整理
+- AI活用による収益システム作り`;
+
+let state = load();
+let editingId = null;          // 編集中の lectureId
+let session = null;            // 復習セッション
+let dirHandle = null;          // 保存先フォルダのハンドル（FileSystemDirectoryHandle）
+let fsConnected = false;       // フォルダ自動保存が有効か
+let fsWriteTimer = null;       // フォルダ書き込みのデバウンス用
+let lastFsSaveLabel = "";      // 最終フォルダ保存時刻ラベル
+
+/* ---------- 永続化 ---------- */
+function blankState(){
+  return { version:1, profileUse:DEFAULT_PROFILE, courses:[], lectures:[], cards:[] };
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return blankState();
+    const d = JSON.parse(raw);
+    if(!d || typeof d !== "object" || Array.isArray(d)) return blankState();
+    // migration / 補完
+    if(!d.version) d.version = 1;
+    d.courses  = Array.isArray(d.courses)  ? d.courses  : [];
+    d.lectures = Array.isArray(d.lectures) ? d.lectures : [];
+    d.cards    = Array.isArray(d.cards)    ? d.cards    : [];
+    if(typeof d.profileUse !== "string") d.profileUse = DEFAULT_PROFILE;
+    return d;
+  }catch(e){
+    console.error("load failed", e);
+    return blankState();
+  }
+}
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch(e){ toast("⚠️ 保存に失敗（容量上限の可能性）"); console.error(e); }
+  scheduleFolderWrite();
+}
+
+/* ---------- ユーティリティ ---------- */
+let _seq = 0;
+function uid(){ _seq++; return "id" + Date.now().toString(36) + _seq.toString(36) + Math.floor(performance.now()).toString(36); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function todayStr(){ const d=new Date(); return ymd(d); }
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(dateStr, n){ const d=parseYmd(dateStr); d.setDate(d.getDate()+n); return ymd(d); }
+function parseYmd(s){ const [y,m,da]=String(s).split("-").map(Number); return new Date(y,(m||1)-1,da||1); }
+function daysFromToday(dateStr){ return Math.round((parseYmd(dateStr)-parseYmd(todayStr()))/86400000); }
+function isDue(card){ return !card.due || daysFromToday(card.due) <= 0; }
+function stars(n){ n=Number(n)||0; let s=""; for(let i=1;i<=5;i++) s+= i<=n ? "★" : '<span class="off">★</span>'; return '<span class="stars">'+s+'</span>'; }
+function shuffle(a){ const arr=a.slice(); for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+let toastT=null;
+function toast(msg){
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+/* 確認モーダル */
+let modalCb=null;
+function confirmModal(title,msg,okLabel,cb){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalMsg").textContent=msg;
+  document.getElementById("modalOk").textContent=okLabel||"OK";
+  document.getElementById("modalBg").classList.add("show");
+  modalCb=cb;
+  setTimeout(()=>document.getElementById("modalCancel").focus(),0);
+}
+function closeModal(run){
+  const bg=document.getElementById("modalBg");
+  if(!bg.classList.contains("show")) return;
+  bg.classList.remove("show");
+  const cb=modalCb; modalCb=null;
+  if(run && cb) cb();
+}
+document.getElementById("modalCancel").onclick=()=>closeModal(false);
+document.getElementById("modalOk").onclick=()=>closeModal(true);
+document.getElementById("modalBg").addEventListener("click",e=>{ if(e.target===e.currentTarget) closeModal(false); });
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("modalBg").classList.contains("show")) return;
+  if(e.key==="Escape"){ e.preventDefault(); closeModal(false); }
+  else if(e.key==="Enter"){ e.preventDefault(); closeModal(true); }
+});
+
+/* ---------- データ参照 ---------- */
+function getCourse(id){ return state.courses.find(c=>c.id===id); }
+function courseName(id){ const c=getCourse(id); return c?c.title:"(未分類)"; }
+function getLecture(id){ return state.lectures.find(l=>l.id===id); }
+function lectureCards(lid){ return state.cards.filter(c=>c.lectureId===lid); }
+function ensureCourse(title){
+  title=(title||"").trim();
+  if(!title){ // 未分類コース
+    let c=state.courses.find(c=>c.title==="(未分類)");
+    if(!c){ c={id:uid(),title:"(未分類)",createdAt:todayStr()}; state.courses.push(c); }
+    return c.id;
+  }
+  let c=state.courses.find(c=>c.title===title);
+  if(!c){ c={id:uid(),title,createdAt:todayStr()}; state.courses.push(c); }
+  return c.id;
+}
+
+/* =========================================================
+   タブ / テーマ
+   ========================================================= */
+const views=["dash","add","bulk","lib","review","backup"];
+function switchTab(tab){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  views.forEach(v=>document.getElementById("view-"+v).classList.toggle("active", v===tab));
+  if(tab==="dash") renderDash();
+  if(tab==="bulk") renderBulkTab();
+  if(tab==="lib") renderLib();
+  if(tab==="review") renderReviewSetup();
+  if(tab==="backup") renderBackup();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-tab]"); if(b) switchTab(b.dataset.tab);
+});
+const themeBtn=document.getElementById("themeBtn");
+function applyTheme(t){ document.body.dataset.theme=t; themeBtn.textContent=t==="dark"?"☀️":"🌙"; localStorage.setItem(THEME_KEY,t); }
+themeBtn.onclick=()=>applyTheme(document.body.dataset.theme==="dark"?"light":"dark");
+applyTheme(localStorage.getItem(THEME_KEY) || ((window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"));
+
+/* =========================================================
+   ダッシュボード
+   ========================================================= */
+function dueCards(){ return state.cards.filter(isDue); }
+function refreshBadge(){
+  const n=dueCards().length, b=document.getElementById("dueBadge");
+  if(n>0){ b.style.display="inline-block"; b.textContent=n; } else b.style.display="none";
+}
+function renderDash(){
+  refreshBadge();
+  const totalCards=state.cards.length;
+  const due=dueCards().length;
+  const avgU = state.lectures.length ? (state.lectures.reduce((s,l)=>s+(Number(l.understanding)||0),0)/state.lectures.length).toFixed(1) : "—";
+  document.getElementById("stats").innerHTML=`
+    <div class="stat hl"><div class="n">${due}</div><div class="l">今日の復習カード</div></div>
+    <div class="stat"><div class="n">${state.lectures.length}</div><div class="l">登録レクチャー</div></div>
+    <div class="stat"><div class="n">${totalCards}</div><div class="l">総カード数</div></div>
+    <div class="stat"><div class="n">${avgU}</div><div class="l">平均理解度 (5段階)</div></div>`;
+
+  // 今日の復習パネル
+  const tp=document.getElementById("todayPanel");
+  if(due>0){
+    tp.innerHTML=`<h2>🔥 今日の復習が ${due} 枚あります</h2>
+      <p class="lead" style="margin-bottom:12px">まず思い出す。出なければ表示する。1日5分でも積み上がります。</p>
+      <button class="btn primary" data-go-review>▶ 今すぐ復習する</button>`;
+  }else if(totalCards>0){
+    tp.innerHTML=`<h2>✅ 今日の復習は完了です 🎉</h2>
+      <p class="lead" style="margin:0">期限が来たカードはありません。新しい講義を追加するか、全カード復習で先取りもできます。</p>`;
+  }else{
+    tp.innerHTML=`<h2>👋 はじめましょう</h2>
+      <p class="lead" style="margin:0 0 12px">まだカードがありません。「講義を追加」でトランスクリプトを登録し、AI変換でQ&A・実践課題を作成します。</p>
+      <button class="btn primary" data-go-add>＋ 最初の講義を追加</button>`;
+  }
+
+  // 最近の講義
+  const recent=[...state.lectures].sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||"")).slice(0,5);
+  document.getElementById("recentLec").innerHTML = recent.length ? recent.map(l=>{
+    const cc=lectureCards(l.id).length;
+    return `<div class="cardmini"><span class="due tag ${cc?'brand':''}">${cc}枚</span>
+      <div class="q">${esc(l.title)}</div>
+      <div class="a">${esc(courseName(l.courseId))}${l.section?' / '+esc(l.section):''}</div></div>`;
+  }).join("") : `<div class="empty" style="padding:20px"><div>まだ講義がありません</div></div>`;
+
+  // 未着手タスク
+  const tasks=[];
+  state.lectures.forEach(l=>(l.practiceTasks||[]).forEach((t,i)=>{ if(!t.done) tasks.push({l,t,i}); }));
+  document.getElementById("pendingTasks").innerHTML = tasks.length ? tasks.slice(0,8).map(x=>
+    `<div class="task" data-task-lec="${x.l.id}" data-task-i="${x.i}">
+       <input type="checkbox">
+       <div><span>${esc(x.t.text)}</span><div style="font-size:11px;color:var(--muted)">${esc(x.l.title)}</div></div>
+     </div>`).join("") :
+    `<div class="empty" style="padding:20px"><div>未着手の課題はありません</div></div>`;
+}
+
+/* =========================================================
+   講義の追加 / 編集
+   ========================================================= */
+function refreshCourseDatalist(){
+  document.getElementById("courseList").innerHTML =
+    state.courses.map(c=>`<option value="${esc(c.title)}">`).join("");
+}
+function fillForm(l){
+  const cn = l ? courseName(l.courseId) : "";
+  document.getElementById("f-course").value = (cn==="(未分類)") ? "" : cn;
+  document.getElementById("f-section").value = l? (l.section||"") : "";
+  document.getElementById("f-title").value = l? (l.title||"") : "";
+  document.getElementById("f-importance").value = l? (l.importance||3) : 3;
+  document.getElementById("f-understanding").value = l? (l.understanding||2) : 2;
+  document.getElementById("f-transcript").value = l? (l.transcript||"") : "";
+}
+function openAdd(id){
+  editingId = id || null;
+  const l = id? getLecture(id) : null;
+  fillForm(l);
+  document.getElementById("addTitle").textContent = id? "講義を編集" : "講義を追加";
+  document.getElementById("editingTag").style.display = id? "inline-block":"none";
+  document.getElementById("aiPanel").style.display = id? "block":"none";
+  if(id) buildPrompt(l);
+  document.getElementById("importInfo").style.display="none";
+  document.getElementById("importBox").value="";
+  switchTab("add");
+}
+function exitEditMode(){
+  editingId=null;
+  document.getElementById("aiPanel").style.display="none";
+  document.getElementById("editingTag").style.display="none";
+  document.getElementById("addTitle").textContent="講義を追加";
+}
+document.getElementById("clearForm").onclick=()=>{ fillForm(null); exitEditMode(); };
+
+document.getElementById("saveLec").onclick=()=>{
+  const title=document.getElementById("f-title").value.trim();
+  if(!title){ toast("レクチャー名を入力してください"); return; }
+  const courseId=ensureCourse(document.getElementById("f-course").value);
+  const data={
+    courseId,
+    section:document.getElementById("f-section").value.trim(),
+    title,
+    importance:Number(document.getElementById("f-importance").value),
+    understanding:Number(document.getElementById("f-understanding").value),
+    transcript:document.getElementById("f-transcript").value,
+    updatedAt:todayStr()
+  };
+  if(editingId){
+    const l=getLecture(editingId); Object.assign(l,data);
+  }else{
+    const l=Object.assign({id:uid(),createdAt:todayStr(),summary:null,keyTerms:[],practiceTasks:[]},data);
+    state.lectures.push(l); editingId=l.id;
+  }
+  save(); refreshCourseDatalist();
+  toast("💾 保存しました");
+  // AIパネルを開く
+  document.getElementById("addTitle").textContent="講義を編集";
+  document.getElementById("editingTag").style.display="inline-block";
+  document.getElementById("aiPanel").style.display="block";
+  buildPrompt(getLecture(editingId));
+};
+
+/* ---- AI変換プロンプト生成 ---- */
+function buildPrompt(l){
+  const profile = state.profileUse || DEFAULT_PROFILE;
+  const p =
+`あなたは学習コーチ兼、私専用の教材作成アシスタントです。
+以下は私が購入して学習しているUdemy講座の「自分用の学習メモ（字幕の抜粋）」です。
+これを丸暗記用ではなく、長期記憶と"実際に使える力"につながる教材に変換してください。
+
+# 私の主な用途（自分用要約・自分用Q&Aはこの用途に結びつけて）
+${profile}
+
+# 変換ルール
+- 講師の表現をそのまま長文で再現しない（引用は最小限）。自分の言葉で言い換える。
+- 重要概念・使いどころ・注意点を分けて整理する。
+- Q&Aは10問（一問一答。最後の2問は「自分の用途にどう使うか」を問う応用問題）。
+- 穴埋め問題は5問。重要語を {{c1::答え}} の形式で隠す（1文に1〜2個）。
+- 実践課題は3つ（手を動かせる具体タスク。1つは私の用途への応用）。
+- 最後に「今日やるべき1アクション」を1つだけ。
+
+# 出力形式（重要：説明文を付けず、次のJSONだけを出力。コードフェンス可）
+{
+  "summary": {
+    "oneLine": "一言要約（何を学ぶ講義か）",
+    "practical": "実用要約（何ができるようになるか）",
+    "personalUse": "自分用要約（上記の私の用途にどう使えるか）"
+  },
+  "keyTerms": [ { "term": "重要語", "meaning": "自分の言葉での意味" } ],
+  "qa": [ { "q": "問題", "a": "答え" } ],
+  "cloze": [ "重要語は {{c1::答え}} である。" ],
+  "practiceTasks": [ "具体的な実践課題" ],
+  "todayAction": "今日やるべき1アクション"
+}
+
+# 講座メモ（コース：${courseName(l.courseId)} / セクション：${l.section||"-"} / レクチャー：${l.title}）
+"""
+${l.transcript || "(トランスクリプト未入力。レクチャー名から推測して作成してください)"}
+"""`;
+  document.getElementById("promptOut").value = p;
+  return p;
+}
+document.getElementById("togglePrompt").onclick=function(){
+  const t=document.getElementById("promptOut");
+  const show=t.style.display==="none";
+  t.style.display=show?"block":"none";
+  this.textContent=show?"プロンプトを隠す":"プロンプト全文を表示";
+};
+document.getElementById("copyPrompt").onclick=async function(){
+  const text=document.getElementById("promptOut").value;
+  await copyText(text); this.textContent="✅ コピーしました"; this.classList.add("copied");
+  setTimeout(()=>{this.textContent="📋 プロンプトをコピー";this.classList.remove("copied");},1600);
+};
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(_){}document.body.removeChild(ta); }
+}
+
+/* ---- AI返答(JSON)取り込み ---- */
+function extractJson(raw){
+  if(!raw) return null;
+  let s=raw.trim();
+  // コードフェンス除去
+  const fence=s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if(fence) s=fence[1].trim();
+  // まずそのままパース（JSONだけの返答）
+  try{ return JSON.parse(s); }catch(_){}
+  // 前後に文章が混ざっている場合：文字列リテラル内の波括弧を無視して最初の balanced {...} を抽出
+  for(let i=0;i<s.length;i++){
+    if(s[i]!=="{") continue;
+    let depth=0, inStr=false, esc=false;
+    for(let j=i;j<s.length;j++){
+      const ch=s[j];
+      if(inStr){
+        if(esc) esc=false; else if(ch==="\\") esc=true; else if(ch==='"') inStr=false;
+        continue;
+      }
+      if(ch==='"') inStr=true;
+      else if(ch==="{") depth++;
+      else if(ch==="}"){ depth--; if(depth===0){ try{ return JSON.parse(s.slice(i,j+1)); }catch(_){ break; } } }
+    }
+  }
+  // 最後の保険：最初の { から最後の } まで
+  const a=s.indexOf("{"), b=s.lastIndexOf("}");
+  if(a!==-1 && b!==-1 && b>a){ try{ return JSON.parse(s.slice(a,b+1)); }catch(_){} }
+  return null;
+}
+document.getElementById("importAI").onclick=()=>{
+  if(!editingId){ toast("先に講義を保存してください"); return; }
+  const l=getLecture(editingId);
+  if(!l){ exitEditMode(); toast("対象の講義が見つかりません。保存し直してください"); return; }
+  const obj=extractJson(document.getElementById("importBox").value);
+  if(!obj){ toast("⚠️ JSONを読み取れませんでした。AIの返答全体を貼り直してください"); return; }
+  const r=applyAIContent(l, obj);
+  if(r.made===0 && r.parts.length===0){ toast("⚠️ 取り込める内容がありませんでした。AIの返答を貼り直してください"); return; }
+  save();
+  const tag=document.getElementById("importInfo");
+  tag.style.display="inline-block"; tag.className="tag ok";
+  tag.textContent= r.made ? `✅ カード${r.made}枚 + ${r.parts.join(" / ")} を作成` : `✅ ${r.parts.join(" / ")} を更新（既存カードは保持）`;
+  toast(r.made ? `✅ ${r.made}枚のカードを作成しました` : "✅ 要約などを更新しました");
+  refreshBadge();
+};
+
+/* SM-2 カード生成 */
+function newCard(lectureId,type,fields){
+  return Object.assign({
+    id:uid(), lectureId, type,
+    front:"", back:"", clozeText:"",
+    ease:2.5, interval:0, reps:0, lapses:0,
+    due:todayStr(), lastReviewed:null
+  }, fields);
+}
+
+/* =========================================================
+   ライブラリ
+   ========================================================= */
+function renderFilterCourse(){
+  const sel=document.getElementById("filterCourse");
+  const cur=sel.value;
+  sel.innerHTML=`<option value="">すべて</option>`+state.courses
+    .map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+  sel.value=cur;
+}
+["filterCourse","filterUnd"].forEach(id=>document.getElementById(id).addEventListener("change",renderLib));
+document.getElementById("filterText").addEventListener("input",renderLib);
+
+function renderLib(){
+  renderFilterCourse();
+  const fC=document.getElementById("filterCourse").value;
+  const fU=document.getElementById("filterUnd").value;
+  const fT=document.getElementById("filterText").value.trim().toLowerCase();
+  let list=[...state.lectures];
+  if(fC) list=list.filter(l=>l.courseId===fC);
+  if(fU==="low") list=list.filter(l=>(l.understanding||0)<=2);
+  if(fU==="mid") list=list.filter(l=>Number(l.understanding)===3);
+  if(fU==="high") list=list.filter(l=>(l.understanding||0)>=4);
+  if(fT) list=list.filter(l=>(l.title+" "+(l.section||"")+" "+courseName(l.courseId)+" "+(l.transcript||"")).toLowerCase().includes(fT));
+  list.sort((a,b)=>(a.understanding-b.understanding)||(b.importance-a.importance));
+
+  const box=document.getElementById("libList");
+  if(!list.length){ box.innerHTML=`<div class="empty"><div class="big">📭</div>該当する講義がありません</div>`; return; }
+  box.innerHTML=list.map(l=>{
+    const cards=lectureCards(l.id);
+    const due=cards.filter(isDue).length;
+    return `<div class="lec" data-lec="${l.id}">
+      <div class="top">
+        <div style="flex:1;min-width:0">
+          <div class="crumb">${esc(courseName(l.courseId))}${l.section?' ／ '+esc(l.section):''}</div>
+          <div class="ttl">${esc(l.title)}</div>
+          <div class="meta">
+            <span class="tag">重要度 ${stars(l.importance)}</span>
+            <span class="tag ${Number(l.understanding)>=4?'ok':(Number(l.understanding)<=2?'warn':'')}">理解度 ${esc(String(l.understanding))}/5</span>
+            <span class="tag ${cards.length?'brand':''}">${cards.length}枚</span>
+            ${due?`<span class="tag bad">復習 ${due}</span>`:''}
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn sm" data-act="toggle">詳細</button>
+          ${cards.length?`<button class="btn sm primary" data-act="rev">復習</button>`:''}
+          <button class="btn sm ghost" data-act="edit">編集</button>
+          <button class="btn sm danger" data-act="del">削除</button>
+        </div>
+      </div>
+      <div class="lec-body" id="body-${l.id}"></div>
+    </div>`;
+  }).join("");
+}
+
+function lectureBodyHtml(l){
+  const cards=lectureCards(l.id);
+  let h="";
+  if(l.summary && (l.summary.oneLine||l.summary.practical||l.summary.personalUse)){
+    h+=`<div class="sumbox"><div class="lab">一言要約</div>${esc(l.summary.oneLine)||"—"}</div>`;
+    h+=`<div class="sumbox"><div class="lab">実用要約（何ができる）</div>${esc(l.summary.practical)||"—"}</div>`;
+    h+=`<div class="sumbox" style="border-color:var(--brand)"><div class="lab">自分用要約（自分の用途）</div>${esc(l.summary.personalUse)||"—"}</div>`;
+  }else{
+    h+=`<div class="note warn">まだ要約が作られていません。「編集」→ AI変換プロンプトを生成して取り込みましょう。</div>`;
+  }
+  if(l.keyTerms && l.keyTerms.length){
+    h+=`<div style="margin-top:12px"><b style="font-size:13px">🔑 重要語</b>`;
+    h+=l.keyTerms.map(t=>`<div class="kterm"><b>${esc(t.term)}</b><span>${esc(t.meaning)}</span></div>`).join("");
+    h+=`</div>`;
+  }
+  // 理解度をその場で更新
+  h+=`<div style="margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <b style="font-size:13px">理解度を更新：</b>
+        <select data-und="${l.id}">
+          ${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===Number(l.understanding)?'selected':''}>${n}/5</option>`).join("")}
+        </select>
+      </div>`;
+  if(l.practiceTasks && l.practiceTasks.length){
+    h+=`<div style="margin-top:14px"><b style="font-size:13px">🛠 実践課題</b>`;
+    h+=l.practiceTasks.map((t,i)=>`<div class="task ${t.done?'done':''}" data-task-lec="${l.id}" data-task-i="${i}">
+        <input type="checkbox" ${t.done?'checked':''}><span>${esc(t.text)}</span></div>`).join("");
+    h+=`</div>`;
+  }
+  if(cards.length){
+    h+=`<div style="margin-top:14px"><b style="font-size:13px">🗂 カード（${cards.length}）</b><div style="margin-top:8px">`;
+    h+=cards.map(c=>{
+      const dueTxt = isDue(c)?'<span class="tag bad">今日</span>':`<span class="tag">${esc(c.due)}</span>`;
+      if(c.type==="cloze"){
+        return `<div class="cardmini"><span class="due">${dueTxt}</span><div class="q">穴埋め</div><div class="a">${clozeBack(c.clozeText)}</div></div>`;
+      }
+      return `<div class="cardmini"><span class="due">${dueTxt}</span><div class="q">Q. ${esc(c.front)}</div><div class="a">A. ${esc(c.back)}</div></div>`;
+    }).join("");
+    h+=`</div></div>`;
+  }
+  // トランスクリプト（折りたたみ）
+  if(l.transcript){
+    h+=`<details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-soft)">元のトランスクリプト/メモを表示</summary>
+      <div style="white-space:pre-wrap;font-size:13px;color:var(--txt-soft);margin-top:8px;background:var(--panel-2);padding:10px;border-radius:8px;border:1px solid var(--line)">${esc(l.transcript)}</div></details>`;
+  }
+  return h;
+}
+
+document.getElementById("libList").addEventListener("click",e=>{
+  const lecEl=e.target.closest(".lec"); if(!lecEl) return;
+  const id=lecEl.dataset.lec, l=getLecture(id); if(!l) return;
+  const act=e.target.closest("[data-act]")?.dataset.act;
+  if(act==="toggle"){
+    const body=document.getElementById("body-"+id);
+    const open=body.classList.toggle("open");
+    if(open && !body.innerHTML) body.innerHTML=lectureBodyHtml(l);
+    e.target.textContent = open ? "閉じる":"詳細";
+  }else if(act==="edit"){ openAdd(id); }
+  else if(act==="rev"){ startReviewScope("lec:"+id,false); }
+  else if(act==="del"){
+    confirmModal("講義を削除","「"+l.title+"」と関連カードを削除します。元に戻せません。","削除する",()=>{
+      state.lectures=state.lectures.filter(x=>x.id!==id);
+      state.cards=state.cards.filter(c=>c.lectureId!==id);
+      if(editingId===id) exitEditMode();
+      save(); renderLib(); refreshBadge(); toast("削除しました");
+    });
+  }
+});
+// 詳細内：チェックボックス・理解度
+document.getElementById("libList").addEventListener("change",e=>{
+  if(e.target.matches("[data-und]")){
+    const l=getLecture(e.target.dataset.und);
+    if(l){
+      l.understanding=Number(e.target.value); l.updatedAt=todayStr(); save(); toast("理解度を更新");
+      // ヘッダのタグ・並び順・フィルタ結果に反映（開いている詳細は再展開）
+      const openIds=[...document.querySelectorAll('.lec-body.open')].map(b=>b.id.replace('body-',''));
+      renderLib();
+      openIds.forEach(oid=>{
+        const body=document.getElementById('body-'+oid), lec=getLecture(oid);
+        if(body&&lec){
+          body.classList.add('open');
+          body.innerHTML=lectureBodyHtml(lec);
+          const tgl=body.closest('.lec')?.querySelector('[data-act="toggle"]');
+          if(tgl) tgl.textContent='閉じる';
+        }
+      });
+    }
+    return;
+  }
+  if(e.target.matches('.task input[type=checkbox]')){
+    const t=e.target.closest(".task"); toggleTask(t.dataset.taskLec, Number(t.dataset.taskI), e.target.checked);
+    t.classList.toggle("done", e.target.checked);
+  }
+});
+function toggleTask(lid,i,done){
+  const l=getLecture(lid); if(!l||!l.practiceTasks||!l.practiceTasks[i])return;
+  l.practiceTasks[i].done=done; save();
+}
+
+/* =========================================================
+   復習（SM-2）
+   ========================================================= */
+function renderReviewSetup(){
+  refreshBadge();
+  // 範囲セレクト
+  const sel=document.getElementById("reviewScope");
+  const cur=sel.value;
+  let opts=`<option value="due">今日の復習（期限が来たカード）</option>`;
+  // コース別
+  state.courses.forEach(c=>{
+    const cnt=state.cards.filter(cd=>{const l=getLecture(cd.lectureId);return l&&l.courseId===c.id;}).length;
+    if(cnt) opts+=`<option value="course:${esc(c.id)}">コース：${esc(c.title)}（${cnt}枚）</option>`;
+  });
+  sel.innerHTML=opts;
+  if([...sel.options].some(o=>o.value===cur)) sel.value=cur;
+
+  const due=dueCards().length;
+  const sum=document.getElementById("reviewSummary");
+  if(state.cards.length===0){
+    sum.innerHTML=`<div class="empty"><div class="big">🗂</div>まだカードがありません。「講義を追加」から作成してください。</div>`;
+  }else{
+    sum.innerHTML=`<div class="note">今日の復習対象：<b>${due}枚</b> ／ 総カード：${state.cards.length}枚。<br>
+      期限が来ていない場合は「全カード復習」にチェックすると先取り練習ができます。</div>`;
+  }
+  document.getElementById("reviewSetup").style.display="block";
+  document.getElementById("reviewRunner").style.display="none";
+}
+document.getElementById("startReview").onclick=()=>{
+  startReviewScope(document.getElementById("reviewScope").value, document.getElementById("cramMode").checked);
+};
+function collectCards(scope){
+  if(scope==="due") return state.cards.slice();
+  if(scope.startsWith("course:")){ const cid=scope.slice(7); return state.cards.filter(c=>{const l=getLecture(c.lectureId);return l&&l.courseId===cid;}); }
+  if(scope.startsWith("lec:")){ const lid=scope.slice(4); return state.cards.filter(c=>c.lectureId===lid); }
+  return [];
+}
+function startReviewScope(scope, cram){
+  let cards=collectCards(scope);
+  if(!cram) cards=cards.filter(isDue);
+  if(!cards.length){
+    // 期限カードが無ければ提案
+    if(!cram){ toast("期限が来たカードはありません。全カード復習で先取りできます"); }
+    else toast("対象カードがありません");
+    return;
+  }
+  session={ queue:shuffle(cards.map(c=>c.id)), total:cards.length, done:0, showing:false, current:null };
+  switchTab("review");
+  document.getElementById("reviewSetup").style.display="none";
+  document.getElementById("reviewRunner").style.display="block";
+  nextCard();
+}
+document.getElementById("quitReview").onclick=()=>{ session=null; renderReviewSetup(); refreshBadge(); };
+
+function nextCard(){
+  if(!session) return;
+  if(!session.queue.length){ finishReview(); return; }
+  const id=session.queue.shift();
+  const card=state.cards.find(c=>c.id===id);
+  if(!card){ nextCard(); return; }
+  session.current=card; session.showing=false;
+  drawFlash(card,false);
+}
+function drawFlash(card,showAns){
+  const l=getLecture(card.lectureId);
+  const crumb = l? `${esc(courseName(l.courseId))} ／ ${esc(l.title)}` : "";
+  const flash=document.getElementById("flash");
+  let frontHtml, ansHtml="";
+  if(card.type==="cloze"){
+    frontHtml=`<div class="front">${clozeFront(card.clozeText)}</div>`;
+    ansHtml=`<div class="answer">${clozeBack(card.clozeText)}</div>`;
+  }else{
+    frontHtml=`<div class="front">${esc(card.front)}</div>`;
+    ansHtml=`<div class="answer">${esc(card.back)}</div>`;
+  }
+  flash.innerHTML=`<div class="type">${card.type==="cloze"?"穴埋め":"Q&A"}</div>
+     <div class="crumb2">${crumb}</div>${frontHtml}${showAns?ansHtml:""}`;
+
+  const ctrl=document.getElementById("flashControls");
+  if(!showAns){
+    ctrl.innerHTML=`<button class="btn primary block" id="showAns" style="margin-top:14px">答えを表示（まず思い出す）</button>`;
+    document.getElementById("showAns").onclick=()=>{ session.showing=true; drawFlash(card,true); };
+  }else{
+    ctrl.innerHTML=`<div class="grade">
+      <button class="g-again" data-g="again">もう一度<small>今日また出す</small></button>
+      <button class="g-hard" data-g="hard">難しい<small>短めの間隔</small></button>
+      <button class="g-good" data-g="good">できた<small>標準</small></button>
+      <button class="g-easy" data-g="easy">余裕<small>長めの間隔</small></button>
+    </div>`;
+    ctrl.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(card,b.dataset.g));
+  }
+  // progress
+  const total=session.total, doneRatio=Math.min(100, Math.round((session.done/Math.max(total,1))*100));
+  document.getElementById("rrBar").style.width=doneRatio+"%";
+  document.getElementById("rrCount").textContent=`残り ${session.queue.length+1} 枚 ／ 完了 ${session.done} 回`;
+}
+
+/* SM-2 簡易版スケジューリング */
+function grade(card,rating){
+  let {ease=2.5, interval=0, reps=0, lapses=0}=card;
+  if(rating==="again"){
+    reps=0; lapses+=1; ease=Math.max(1.3,ease-0.2); interval=0;
+    card.due=todayStr();
+    // 今日のうちにもう一度（キューの後ろへ）
+    session.queue.push(card.id);
+  }else{
+    if(reps===0) interval = (rating==="easy")?4:1;
+    else if(reps===1) interval = (rating==="hard")?3:(rating==="easy"?6:4);
+    else{
+      let mult = ease;
+      if(rating==="hard") mult=1.2;
+      else if(rating==="easy") mult=ease*1.3;
+      interval=Math.max(1,Math.round(interval*mult));
+    }
+    interval=Math.min(MAX_INTERVAL, interval);
+    reps+=1;
+    if(rating==="hard") ease=Math.max(1.3,ease-0.15);
+    else if(rating==="easy") ease=Math.min(3.0, ease+0.15);
+    card.due=addDays(todayStr(), interval);
+    session.done+=1;
+  }
+  card.ease=ease; card.interval=interval; card.reps=reps; card.lapses=lapses; card.lastReviewed=todayStr();
+  save();
+  nextCard();
+}
+function finishReview(){
+  document.getElementById("reviewRunner").style.display="none";
+  const done=session?session.done:0;
+  session=null; refreshBadge();
+  document.getElementById("reviewSetup").style.display="block";
+  document.getElementById("reviewSummary").innerHTML=
+    `<div class="empty"><div class="big">🎉</div><b>復習おつかれさまでした！</b><br>${done}回の復習を完了。次回の最適なタイミングで再出題されます。</div>`;
+  toast("🎉 復習完了！");
+}
+
+/* cloze 表示 */
+function clozeFront(text){ return esc(text).replace(/\{\{c\d+::(.*?)\}\}/g,'<span class="blank">？</span>'); }
+function clozeBack(text){ return esc(text).replace(/\{\{c\d+::(.*?)\}\}/g,(m,p1)=>`<span class="cloze-answer">${p1}</span>`); }
+
+/* =========================================================
+   一括取込
+   ========================================================= */
+function clamp15(v, def){ const n=Math.round(Number(v)); return (n>=1 && n<=5) ? n : def; }
+
+/* 講義オブジェクトに取り込める実体（要約・重要語・カード・課題）があるか */
+function lectureHasContent(L){
+  const s=L.summary;
+  const hasSum = s && typeof s==="object" && (s.oneLine||s.practical||s.personalUse);
+  const hasKT  = Array.isArray(L.keyTerms) && L.keyTerms.some(t=>t&&(t.term||t.meaning));
+  const hasQA  = Array.isArray(L.qa) && L.qa.some(q=>q&&(q.q||q.a));
+  const hasClz = Array.isArray(L.cloze) && L.cloze.some(t=>typeof t==="string"&&t.includes("{{"));
+  const hasTsk = (Array.isArray(L.practiceTasks)&&L.practiceTasks.some(Boolean)) || !!L.todayAction;
+  return !!(hasSum||hasKT||hasQA||hasClz||hasTsk);
+}
+
+/* AIの講義オブジェクトを 1講義に反映（単発・一括で共用）。{made, parts} を返す
+   mode: "overwrite"=既存差し替え（カードキーが来たら空でも置換） / それ以外=空は触らない */
+function applyAIContent(l, obj, mode){
+  const r={ made:0, parts:[] };
+  const s=obj.summary;
+  if(s && typeof s==="object"){
+    const oneLine=String(s.oneLine??""), practical=String(s.practical??""), personalUse=String(s.personalUse??"");
+    if(oneLine||practical||personalUse){          // 実体があるときだけ反映（空で既存要約を消さない）
+      l.summary={oneLine, practical, personalUse};
+      r.parts.push("要約");
+    }
+  }
+  if(Array.isArray(obj.keyTerms)){
+    const kt=obj.keyTerms.filter(t=>t&&(t.term||t.meaning)).map(t=>({term:String(t.term??""),meaning:String(t.meaning??"")}));
+    if(kt.length){ l.keyTerms=kt; r.parts.push("重要語"+kt.length); }
+  }
+  // カードはまず手元で組み立て、有効なものが出来たときだけ既存カードを置き換える
+  // （部分返答や空返答で既存のSM-2履歴ごと消えるのを防ぐ。overwriteで明示的にqa/clozeが来た場合は空でも差し替え）
+  const newCards=[];
+  if(Array.isArray(obj.qa)) obj.qa.forEach(q=>{ if(q&&(q.q||q.a)) newCards.push(newCard(l.id,"qa",{front:String(q.q??""),back:String(q.a??"")})); });
+  if(Array.isArray(obj.cloze)) obj.cloze.forEach(txt=>{ if(typeof txt==="string"&&txt.includes("{{")) newCards.push(newCard(l.id,"cloze",{clozeText:txt})); });
+  r.made=newCards.length;
+  const cardsProvided = Array.isArray(obj.qa)||Array.isArray(obj.cloze);
+  if(r.made || (mode==="overwrite" && cardsProvided)){
+    state.cards=state.cards.filter(c=>c.lectureId!==l.id).concat(newCards);
+  }
+  const tasks=[];
+  if(Array.isArray(obj.practiceTasks)) obj.practiceTasks.forEach(t=>{ if(t) tasks.push({text:String(t),done:false}); });
+  if(obj.todayAction) tasks.unshift({text:"⭐今日の1アクション: "+String(obj.todayAction), done:false});
+  if(tasks.length){
+    // 同じ文面の課題が既に「完了」なら、その状態を引き継ぐ（取り込み直しで進捗を失わない）
+    const prev=Array.isArray(l.practiceTasks)?l.practiceTasks:[];
+    const doneSet=new Set(prev.filter(t=>t&&t.done).map(t=>t.text));
+    l.practiceTasks=tasks.map(t=>doneSet.has(t.text)?Object.assign({},t,{done:true}):t);
+    r.parts.push("実践課題"+tasks.length);
+  }
+  l.updatedAt=todayStr();
+  return r;
+}
+
+/* 文字列から最初の balanced な JSON 値（{} または []）を文字列リテラルを考慮して抽出 */
+function extractFirstJsonValue(s){
+  let budget=4000000; // 走査回数の上限。巨大入力で固まらないよう保険
+  for(let i=0;i<s.length;i++){
+    const open=s[i];
+    if(open!=="{" && open!=="[") continue;
+    const close = open==="{" ? "}" : "]";
+    let depth=0, inStr=false, esc=false;
+    for(let j=i;j<s.length;j++){
+      if(--budget<0) return null;
+      const ch=s[j];
+      if(inStr){ if(esc) esc=false; else if(ch==="\\") esc=true; else if(ch==='"') inStr=false; continue; }
+      if(ch==='"') inStr=true;
+      else if(ch===open) depth++;
+      else if(ch===close){ depth--; if(depth===0){ try{ return JSON.parse(s.slice(i,j+1)); }catch(_){ break; } } }
+    }
+  }
+  return null;
+}
+/* 一括JSONを講義配列に正規化。{lectures:[...]} / 生配列 / 単一講義 を受ける */
+function parseBulkLectures(raw){
+  if(!raw) return null;
+  let s=raw.trim();
+  const fence=s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if(fence) s=fence[1].trim();
+  let data=null;
+  try{ data=JSON.parse(s); }catch(_){ data=extractFirstJsonValue(s); }
+  if(!data) return null;
+  let arr=null;
+  if(Array.isArray(data)) arr=data;
+  else if(data && Array.isArray(data.lectures)) arr=data.lectures;
+  else if(data && typeof data==="object" && (data.title||data.qa||data.summary||data.cloze)) arr=[data];
+  if(!Array.isArray(arr)) return null;
+  return arr.filter(x=>x && typeof x==="object");
+}
+
+/* 一括プロンプト生成 */
+function buildBulkPrompt(rows){
+  const profile=state.profileUse||DEFAULT_PROFILE;
+  const blocks=rows.map((r,i)=>`--- 講義${i+1} ---
+コース: ${r.course||"-"}
+セクション: ${r.section||"-"}
+レクチャー: ${r.title||"-"}
+字幕/メモ:
+"""
+${r.transcript||"(未入力。レクチャー名から推測して作成)"}
+"""`).join("\n\n");
+  return `あなたは学習コーチ兼、私専用の教材作成アシスタントです。
+以下に複数のUdemy講義の「自分用メモ（字幕抜粋）」を並べます。各講義を、丸暗記ではなく長期記憶と"実際に使える力"につながる教材に変換してください。
+
+# 私の主な用途（自分用要約・自分用Q&Aはこの用途に結びつけて）
+${profile}
+
+# 変換ルール（各講義ごとに適用）
+- 講師の表現をそのまま長文で再現しない。自分の言葉で言い換える。
+- Q&Aは各10問（最後の2問は私の用途への応用）。穴埋め5問（重要語を {{c1::答え}} で隠す。1文に1〜2個）。実践課題3つ。今日やるべき1アクション1つ。
+- 各講義の course / section / title は、入力で与えた値を【そのまま】echo back する（取り込み時の対応付けに使うため変更しない）。
+
+# 出力形式（重要：説明文を付けず、次のJSONだけを出力。コードフェンス可）
+{
+  "lectures": [
+    {
+      "course": "コース名", "section": "セクション名", "title": "レクチャー名",
+      "summary": { "oneLine": "", "practical": "", "personalUse": "" },
+      "keyTerms": [ { "term": "", "meaning": "" } ],
+      "qa": [ { "q": "", "a": "" } ],
+      "cloze": [ "重要語は {{c1::答え}} である。" ],
+      "practiceTasks": [ "" ],
+      "todayAction": ""
+    }
+  ]
+}
+※ lectures 配列には入力した全${rows.length}講義を同じ順序で含めること。
+
+# 入力（${rows.length}講義）
+${blocks}`;
+}
+
+/* ---- ① 講義カードUI ---- */
+function bulkCardHtml(prefCourse, prefSection){
+  return `<div class="bulk-card">
+    <div class="hd"><span class="idx">講義</span>
+      <button class="btn sm danger rm" data-bulk-rm>✕ 削除</button></div>
+    <div class="bulk-grid">
+      <input type="text" data-bk="course" list="courseList" placeholder="コース名" value="${esc(prefCourse||"")}">
+      <input type="text" data-bk="section" placeholder="セクション" value="${esc(prefSection||"")}">
+      <input type="text" data-bk="title" placeholder="レクチャー名 ＊必須">
+    </div>
+    <div class="bulk-grid2">
+      <select data-bk="importance" title="重要度">
+        <option value="5">重要度 ★5</option><option value="4">重要度 ★4</option>
+        <option value="3" selected>重要度 ★3</option><option value="2">重要度 ★2</option><option value="1">重要度 ★1</option>
+      </select>
+      <select data-bk="understanding" title="理解度">
+        <option value="1">理解度 1</option><option value="2" selected>理解度 2</option>
+        <option value="3">理解度 3</option><option value="4">理解度 4</option><option value="5">理解度 5</option>
+      </select>
+    </div>
+    <textarea data-bk="transcript" rows="4" placeholder="字幕 / メモを貼り付け（任意）" style="margin-top:8px"></textarea>
+  </div>`;
+}
+function renumberBulkCards(){
+  document.querySelectorAll("#bulkCards .bulk-card .idx").forEach((el,i)=>el.textContent="講義"+(i+1));
+}
+function addBulkCard(){
+  const cont=document.getElementById("bulkCards");
+  const cards=cont.querySelectorAll(".bulk-card");
+  const last=cards[cards.length-1];
+  let pc="", ps="";
+  if(last){ pc=last.querySelector('[data-bk="course"]').value; ps=last.querySelector('[data-bk="section"]').value; }
+  cont.insertAdjacentHTML("beforeend", bulkCardHtml(pc, ps));
+  renumberBulkCards();
+}
+function renderBulkTab(){
+  const cont=document.getElementById("bulkCards");
+  if(!cont.querySelector(".bulk-card")) addBulkCard();
+}
+function readBulkCards(){
+  const rows=[];
+  document.querySelectorAll("#bulkCards .bulk-card").forEach(card=>{
+    const g=k=>card.querySelector(`[data-bk="${k}"]`).value;
+    rows.push({ course:g("course").trim(), section:g("section").trim(), title:g("title").trim(),
+      importance:Number(g("importance")), understanding:Number(g("understanding")), transcript:g("transcript") });
+  });
+  return rows;
+}
+document.getElementById("addBulkCard").onclick=addBulkCard;
+document.getElementById("bulkCards").addEventListener("click",e=>{
+  if(e.target.closest("[data-bulk-rm]")){
+    const cards=document.querySelectorAll("#bulkCards .bulk-card");
+    if(cards.length<=1){ toast("最低1つは必要です"); return; }
+    e.target.closest(".bulk-card").remove(); renumberBulkCards();
+  }
+});
+document.getElementById("genBulkPrompt").onclick=()=>{
+  const all=readBulkCards();
+  const rows=all.filter(r=>r.title);
+  if(!rows.length){ toast("レクチャー名を1つ以上入力してください"); return; }
+  const skipped=all.length-rows.length;
+  document.getElementById("bulkPromptOut").value=buildBulkPrompt(rows);
+  document.getElementById("bulkPromptWrap").style.display="block";
+  document.getElementById("bulkPromptInfo").textContent = skipped>0 ? `${rows.length}講義分（${skipped}件は名前未入力で除外）` : `${rows.length}講義分`;
+  toast(skipped>0 ? `${rows.length}講義分を生成（${skipped}件は名前未入力で除外）` : `${rows.length}講義分のプロンプトを生成しました`);
+};
+document.getElementById("toggleBulkPrompt").onclick=function(){
+  const t=document.getElementById("bulkPromptOut"); const show=t.style.display==="none";
+  t.style.display=show?"block":"none"; this.textContent=show?"隠す":"全文を表示";
+};
+document.getElementById("copyBulkPrompt").onclick=async function(){
+  await copyText(document.getElementById("bulkPromptOut").value);
+  this.textContent="✅ コピー"; this.classList.add("copied");
+  setTimeout(()=>{this.textContent="📋 コピー";this.classList.remove("copied");},1500);
+};
+
+/* ---- ② プレビュー・取り込み ---- */
+let bulkParsed=null;  // プレビュー済みの lectures 配列
+function invalidateBulkPreview(){
+  bulkParsed=null;
+  document.getElementById("bulkPreview").innerHTML="";
+  document.getElementById("bulkCommitWrap").style.display="none";
+  document.getElementById("bulkResult").innerHTML="";   // 入力変更で古い完了メッセージも消す
+}
+document.getElementById("bulkImportBox").addEventListener("input",invalidateBulkPreview);
+document.getElementById("bulkDupPolicy").addEventListener("change",()=>{
+  document.getElementById("bulkResult").innerHTML="";    // ポリシー変更で古い完了メッセージを消す
+  if(bulkParsed) renderBulkPreview();
+});
+
+function matchExisting(courseTitle, title, section){
+  const course = courseTitle ? state.courses.find(c=>c.title===courseTitle) : state.courses.find(c=>c.title==="(未分類)");
+  if(!course) return null;
+  const sec=String(section??"").trim();
+  return state.lectures.find(l=>l.courseId===course.id && l.title===title && String(l.section||"").trim()===sec) || null;
+}
+function classifyBulk(L, policy){
+  const title=String(L.title??"").trim();
+  if(!title) return {valid:false, status:"bad", label:"無効(名前なし)"};
+  if(!lectureHasContent(L)) return {valid:false, status:"bad", label:"内容なし"};
+  const exists=!!matchExisting(String(L.course??"").trim(), title, L.section);
+  if(exists && policy==="skip") return {valid:true, status:"skip", label:"スキップ(既存)"};
+  if(exists && policy==="overwrite") return {valid:true, status:"ow", label:"上書き更新"};
+  if(exists && policy==="add") return {valid:true, status:"add", label:"新規追加(重複)"};
+  return {valid:true, status:"new", label:"新規"};
+}
+document.getElementById("bulkPreviewBtn").onclick=()=>{
+  const arr=parseBulkLectures(document.getElementById("bulkImportBox").value);
+  if(!arr){ toast("⚠️ JSONを読み取れませんでした。返答全体を貼り直してください"); invalidateBulkPreview(); document.getElementById("bulkResult").innerHTML=""; return; }
+  if(!arr.length){ toast("⚠️ 取り込める講義が見つかりませんでした"); invalidateBulkPreview(); document.getElementById("bulkResult").innerHTML=""; return; }
+  bulkParsed=arr;
+  document.getElementById("bulkResult").innerHTML="";
+  renderBulkPreview();
+};
+function renderBulkPreview(){
+  if(!bulkParsed) return;
+  const policy=document.getElementById("bulkDupPolicy").value;
+  let nNew=0,nOw=0,nSkip=0,nAdd=0,nBad=0,qa=0,cl=0,tk=0;
+  const rows=bulkParsed.map((L,i)=>{
+    const c=classifyBulk(L,policy);
+    const qN=Array.isArray(L.qa)?L.qa.filter(q=>q&&(q.q||q.a)).length:0;
+    const cN=Array.isArray(L.cloze)?L.cloze.filter(t=>typeof t==="string"&&t.includes("{{")).length:0;
+    const tN=(Array.isArray(L.practiceTasks)?L.practiceTasks.filter(Boolean).length:0)+(L.todayAction?1:0);
+    if(c.status==="new")nNew++; else if(c.status==="ow")nOw++; else if(c.status==="skip")nSkip++; else if(c.status==="add")nAdd++; else nBad++;
+    if(c.valid && c.status!=="skip"){ qa+=qN; cl+=cN; tk+=tN; }
+    return `<tr>
+      <td class="num">${i+1}</td>
+      <td>${esc(String(L.course??"")||"(未分類)")}${L.section?'<br><span style="color:var(--muted);font-size:11px">'+esc(String(L.section))+'</span>':''}</td>
+      <td>${esc(String(L.title??"")||"—")}</td>
+      <td class="num">${qN}</td><td class="num">${cN}</td><td class="num">${tN}</td>
+      <td><span class="st ${c.status}">${esc(c.label)}</span></td>
+    </tr>`;
+  }).join("");
+  document.getElementById("bulkPreview").innerHTML=
+    `<div class="note" style="margin-bottom:8px">取り込み予定：<b>新規 ${nNew}</b>${nOw?` ／ 上書き ${nOw}`:''}${nAdd?` ／ 重複追加 ${nAdd}`:''}${nSkip?` ／ スキップ ${nSkip}`:''}${nBad?` ／ 無効 ${nBad}`:''}　｜　作成カード Q&A ${qa}・穴埋め ${cl}・課題 ${tk}</div>
+     <div style="overflow-x:auto"><table class="preview">
+       <thead><tr><th>#</th><th>コース／セクション</th><th>レクチャー</th><th>Q&A</th><th>穴埋</th><th>課題</th><th>取扱い</th></tr></thead>
+       <tbody>${rows}</tbody></table></div>`;
+  document.getElementById("bulkCommitWrap").style.display = (nNew+nOw+nAdd>0) ? "flex" : "none";
+}
+function commitBulk(lectures, policy){
+  let added=0, overwritten=0, skipped=0, failed=0, cards=0;
+  lectures.forEach(L=>{
+    const title=String(L.title??"").trim();
+    // 名前なし・内容なしは取り込まない（既存も触らない）。プレビューの「無効」と一致
+    if(!title || !lectureHasContent(L)){ failed++; return; }
+    const courseTitle=String(L.course??"").trim();
+    const section=String(L.section??"").trim();
+    const existing=matchExisting(courseTitle, title, section);
+    if(existing && policy==="skip"){ skipped++; return; }
+    if(existing && policy==="overwrite"){
+      existing.section=section;
+      if(L.importance!=null) existing.importance=clamp15(L.importance, existing.importance);
+      if(L.understanding!=null) existing.understanding=clamp15(L.understanding, existing.understanding);
+      cards+=applyAIContent(existing, L, "overwrite").made; overwritten++;
+    }else{
+      const courseId=ensureCourse(courseTitle);
+      const l=Object.assign({id:uid(),createdAt:todayStr(),summary:null,keyTerms:[],practiceTasks:[]},{
+        courseId, section, title,
+        importance:clamp15(L.importance,3), understanding:clamp15(L.understanding,2),
+        transcript:String(L.transcript??""), updatedAt:todayStr()
+      });
+      state.lectures.push(l);
+      cards+=applyAIContent(l, L, "new").made; added++;
+    }
+  });
+  save();
+  return {added, overwritten, skipped, failed, cards};
+}
+document.getElementById("bulkCommitBtn").onclick=()=>{
+  if(!bulkParsed){ toast("先にプレビューしてください"); return; }
+  const policy=document.getElementById("bulkDupPolicy").value;
+  const r=commitBulk(bulkParsed, policy);
+  invalidateBulkPreview();
+  document.getElementById("bulkImportBox").value="";
+  document.getElementById("bulkResult").innerHTML=
+    `<div class="note" style="border-left-color:var(--ok)"><b>✅ 一括取り込み完了</b><br>
+      新規 ${r.added} 件${r.overwritten?` ／ 上書き ${r.overwritten} 件`:''}${r.skipped?` ／ スキップ ${r.skipped} 件`:''}${r.failed?` ／ 失敗 ${r.failed} 件`:''}　｜　作成カード ${r.cards} 枚<br>
+      「ライブラリ」「復習」タブで確認できます。</div>`;
+  refreshCourseDatalist(); refreshBadge();
+  toast(`✅ ${r.added+r.overwritten}講義を取り込みました`);
+};
+
+/* =========================================================
+   保存先フォルダ（File System Access API）
+   ========================================================= */
+const IDB_NAME="ukb-fs", IDB_STORE="handles";
+function idbOpen(){ return new Promise((res,rej)=>{ const r=indexedDB.open(IDB_NAME,1);
+  r.onupgradeneeded=()=>r.result.createObjectStore(IDB_STORE);
+  r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbSet(k,v){ const db=await idbOpen(); return new Promise((res,rej)=>{ const tx=db.transaction(IDB_STORE,"readwrite"); tx.objectStore(IDB_STORE).put(v,k); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); }
+async function idbGet(k){ const db=await idbOpen(); return new Promise((res,rej)=>{ const tx=db.transaction(IDB_STORE,"readonly"); const q=tx.objectStore(IDB_STORE).get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
+async function idbDel(k){ const db=await idbOpen(); return new Promise((res,rej)=>{ const tx=db.transaction(IDB_STORE,"readwrite"); tx.objectStore(IDB_STORE).delete(k); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); }
+
+async function connectFolder(){
+  if(!FS_SUPPORTED){ toast("このブラウザはフォルダ保存に未対応です"); return; }
+  try{
+    const h=await window.showDirectoryPicker({ id:"ukb", mode:"readwrite" });
+    let perm=await h.queryPermission({mode:"readwrite"});
+    if(perm!=="granted") perm=await h.requestPermission({mode:"readwrite"});
+    if(perm!=="granted"){ toast("書き込み権限が許可されませんでした"); return; }
+    dirHandle=h; fsConnected=true;
+    try{ await idbSet("dir",h); }catch(_){}
+    await writeToFolderNow();
+    renderFsPanel();
+    toast("📁 フォルダ自動保存をONにしました");
+  }catch(e){ if(e&&e.name==="AbortError") return; console.error(e); toast("⚠️ フォルダに接続できませんでした"); }
+}
+async function reconnectFolder(){
+  if(!dirHandle){ try{ dirHandle=await idbGet("dir"); }catch(_){} }
+  if(!dirHandle) return connectFolder();
+  try{
+    let perm=await dirHandle.queryPermission({mode:"readwrite"});
+    if(perm!=="granted") perm=await dirHandle.requestPermission({mode:"readwrite"});
+    if(perm!=="granted"){ toast("権限が許可されませんでした"); return; }
+    fsConnected=true; await writeToFolderNow(); renderFsPanel();
+    toast("🔌 フォルダ自動保存を再開しました");
+  }catch(e){ console.error(e); toast("⚠️ 再接続に失敗しました"); }
+}
+async function disconnectFolder(){
+  fsConnected=false; dirHandle=null;
+  try{ await idbDel("dir"); }catch(_){}
+  renderFsPanel(); toast("フォルダ保存を解除しました（localStorageには保存継続）");
+}
+async function writeToFolderNow(){
+  if(!fsConnected || !dirHandle) return;
+  try{
+    const fh=await dirHandle.getFileHandle(DATA_FILENAME,{create:true});
+    const w=await fh.createWritable();
+    await w.write(JSON.stringify(state,null,2));
+    await w.close();
+    lastFsSaveLabel=new Date().toLocaleTimeString("ja-JP");
+    const note=document.getElementById("fsNote");
+    if(note && note.style.display!=="none") note.innerHTML=`最終保存：${lastFsSaveLabel}　→　<code class="k">${DATA_FILENAME}</code>`;
+  }catch(e){ console.error(e); fsConnected=false; renderFsPanel(); toast("⚠️ フォルダ保存に失敗。再接続してください"); }
+}
+function scheduleFolderWrite(){
+  if(!fsConnected) return;
+  clearTimeout(fsWriteTimer);
+  fsWriteTimer=setTimeout(writeToFolderNow,400);
+}
+async function loadFromFolder(){
+  if(!dirHandle){ toast("先に保存フォルダを選んでください"); return; }
+  try{
+    const fh=await dirHandle.getFileHandle(DATA_FILENAME);
+    const file=await fh.getFile();
+    doRestore(await file.text());
+  }catch(e){
+    if(e&&e.name==="NotFoundError") toast("フォルダにデータファイルがまだありません");
+    else { console.error(e); toast("⚠️ 読み込みに失敗しました"); }
+  }
+}
+async function initFolderState(){
+  if(!FS_SUPPORTED){ renderFsPanel(); return; }
+  try{
+    const h=await idbGet("dir");
+    if(h){ dirHandle=h; const perm=await h.queryPermission({mode:"readwrite"}); if(perm==="granted") fsConnected=true; }
+  }catch(_){}
+  renderFsPanel();
+}
+function renderFsPanel(){
+  const pill=document.getElementById("fsPill"), lead=document.getElementById("fsLead");
+  const btns=document.getElementById("fsButtons"), note=document.getElementById("fsNote");
+  if(!pill) return;
+  if(!FS_SUPPORTED){
+    pill.textContent="未対応"; pill.style.color="var(--muted)";
+    lead.innerHTML="このブラウザはフォルダ自動保存に未対応です（Chrome / Edge 推奨）。下の「エクスポート」でJSONを手動保存してください。";
+    btns.innerHTML=""; note.style.display="none"; return;
+  }
+  if(fsConnected){
+    pill.textContent="自動保存ON"; pill.style.color="var(--ok)";
+    lead.innerHTML=`変更のたび、選んだフォルダ内の <code class="k">${DATA_FILENAME}</code> に自動保存します。`;
+    btns.innerHTML=`<button class="btn" data-fs="reload">📥 フォルダから読み込む</button>
+      <button class="btn" data-fs="pick">📁 別のフォルダに変更</button>
+      <button class="btn danger" data-fs="off">解除</button>`;
+    note.style.display="block"; note.innerHTML=`最終保存：${lastFsSaveLabel||"—"}　→　<code class="k">${DATA_FILENAME}</code>`;
+  }else if(dirHandle){
+    pill.textContent="要・再接続"; pill.style.color="var(--warn)";
+    lead.innerHTML=`前回の保存先が記憶されています。ブラウザの安全機能のため、起動ごとに<b>1クリックの再接続</b>が必要です。`;
+    btns.innerHTML=`<button class="btn primary" data-fs="reconnect">🔌 再接続して自動保存を再開</button>
+      <button class="btn" data-fs="pick">📁 別のフォルダを選ぶ</button>
+      <button class="btn danger" data-fs="off">解除</button>`;
+    note.style.display="none";
+  }else{
+    pill.textContent="未設定"; pill.style.color="var(--brand)";
+    lead.innerHTML=`保存先フォルダを選ぶと、そのフォルダ内のJSONに<b>自動保存</b>されます（localStorageにも併用）。まずは「udemy」フォルダを選んでください。`;
+    btns.innerHTML=`<button class="btn primary" data-fs="pick">📁 保存フォルダを選ぶ</button>`;
+    note.style.display="none";
+  }
+}
+document.getElementById("fsButtons").addEventListener("click",e=>{
+  const a=e.target.closest("[data-fs]"); if(!a) return;
+  const act=a.dataset.fs;
+  if(act==="pick") connectFolder();
+  else if(act==="reconnect") reconnectFolder();
+  else if(act==="reload") loadFromFolder();
+  else if(act==="off") disconnectFolder();
+});
+
+/* =========================================================
+   設定 / バックアップ
+   ========================================================= */
+function renderBackup(){
+  renderFsPanel();
+  document.getElementById("profileUse").value=state.profileUse||DEFAULT_PROFILE;
+  let bytes=0; try{ bytes=new Blob([JSON.stringify(state)]).size; }catch(e){}
+  document.getElementById("storageInfo").innerHTML=
+    `現在の保存サイズ：約 <b>${(bytes/1024).toFixed(1)} KB</b>　／　コース ${state.courses.length}・レクチャー ${state.lectures.length}・カード ${state.cards.length}。<br>
+     ※ ブラウザのlocalStorage上限（数MB程度）に注意。大きくなったら定期エクスポートを。`;
+}
+document.getElementById("saveProfile").onclick=()=>{ state.profileUse=document.getElementById("profileUse").value; save(); toast("用途を保存しました"); };
+
+document.getElementById("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="udemy-knowledge-"+todayStr()+".json"; a.click();
+  URL.revokeObjectURL(url); toast("⬇️ エクスポートしました");
+};
+document.getElementById("importFileBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=function(){
+  const f=this.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{ doRestore(r.result); this.value=""; };
+  r.readAsText(f);
+};
+document.getElementById("restorePaste").onclick=()=>doRestore(document.getElementById("restoreBox").value);
+function doRestore(txt){
+  let obj; try{ obj=JSON.parse(txt); }catch(e){ toast("⚠️ JSONとして読めません"); return; }
+  if(!obj || typeof obj!=="object" || Array.isArray(obj) || !Array.isArray(obj.lectures)){ toast("⚠️ 形式が違います（lecturesが見つかりません）"); return; }
+  confirmModal("データを復元","現在のデータを、読み込んだバックアップで置き換えます。よろしいですか？","復元する",()=>{
+    state=Object.assign(blankState(),obj);
+    state.courses  = Array.isArray(state.courses)  ? state.courses  : [];
+    state.lectures = Array.isArray(state.lectures) ? state.lectures : [];
+    state.cards    = Array.isArray(state.cards)    ? state.cards    : [];
+    if(typeof state.profileUse !== "string") state.profileUse = DEFAULT_PROFILE;
+    // 壊れた／悪意あるバックアップ対策：型を正規化
+    state.lectures = state.lectures.map(l=>Object.assign({}, l, {
+      understanding: Number(l&&l.understanding)||0,
+      importance: Number(l&&l.importance)||0
+    }));
+    state.cards.forEach(c=>{ if(c && (typeof c.due!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(c.due))) c.due=null; });
+    exitEditMode();
+    save(); refreshAll(); toast("✅ 復元しました");
+  });
+}
+document.getElementById("wipeBtn").onclick=()=>{
+  confirmModal("全データを削除","すべてのコース・講義・カードを削除します。元に戻せません。先にエクスポートを推奨。","削除する",()=>{
+    state=blankState(); exitEditMode(); save(); refreshAll(); toast("全データを削除しました");
+  });
+};
+
+/* =========================================================
+   グローバルなクリック（ダッシュボードのCTA等）
+   ========================================================= */
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-go-review]")) startReviewScope("due",false);
+  if(e.target.closest("[data-go-add]")) openAdd(null);
+});
+document.getElementById("pendingTasks").addEventListener("change",e=>{
+  if(e.target.matches('.task input[type=checkbox]')){
+    const t=e.target.closest(".task"); toggleTask(t.dataset.taskLec,Number(t.dataset.taskI),e.target.checked);
+    renderDash();
+  }
+});
+
+/* =========================================================
+   起動
+   ========================================================= */
+function refreshAll(){ refreshCourseDatalist(); renderDash(); refreshBadge(); }
+refreshAll();
+renderDash();
+initFolderState();
+</script>
+</body>
+</html>
